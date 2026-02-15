@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GameTech Portfolio — Worlds</title>
+  <meta name="description" content="GameTech portfolio with world portals: PopDoge + Game Card + Balloon 26." />
+  <style>
+    :root{
+      --bg:#000;
+      --ink:#fff;
+      --muted:rgba(255,255,255,.72);
+      --line:rgba(255,255,255,.14);
+      --line2:rgba(255,255,255,.20);
+      --shadow: 0 18px 60px rgba(0,0,0,.75);
+      --r:22px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+
+      /* neon accents (still black background) */
+      --a:#7c3aed;
+      --b:#22c55e;
+      --c:#06b6d4;
+      --d:#f59e0b;
+      --e:#ef4444;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--ink);
+      background: #000;
+      overflow-x:hidden;
+    }
+
+    /* subtle, very dark glow only */
+    .bgGlow{
+      position:fixed; inset:-60px;
+      background:
+        radial-gradient(900px 600px at 18% 22%, rgba(124,58,237,.14), transparent 62%),
+        radial-gradient(820px 560px at 82% 28%, rgba(34,197,94,.12), transparent 64%),
+        radial-gradient(900px 700px at 50% 92%, rgba(6,182,212,.10), transparent 62%);
+      pointer-events:none;
+      opacity:.9;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+      position:relative;
+      z-index:1;
+    }
+
+    .stack{
+      width:min(1040px, 100%);
+      display:grid;
+      gap:14px;
+    }
+
+    /* header */
+    .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:12px;
+      padding:0 6px 6px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      user-select:none;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.16), transparent 40%),
+        linear-gradient(135deg, rgba(124,58,237,.65), rgba(6,182,212,.55));
+      box-shadow: var(--shadow);
+      display:grid;
+      place-items:center;
+      transform: rotate(-6deg);
+    }
+    .logo span{ font-weight:1000; letter-spacing:.5px; }
+    .brand h1{
+      margin:0;
+      font-size:16px;
+      font-weight:1000;
+      letter-spacing:.3px;
+    }
+    .brand p{
+      margin:2px 0 0;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .stats{
+      margin:0;
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+
+    /* main frame */
+    .frame{
+      border-radius: calc(var(--r) + 10px);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* inner screen */
+    .screen{
+      border-radius: var(--r);
+      margin:14px;
+      border:1px solid rgba(255,255,255,.16);
+      background:
+        radial-gradient(700px 280px at 20% 28%, rgba(245,158,11,.10), transparent 62%),
+        radial-gradient(650px 260px at 80% 32%, rgba(124,58,237,.12), transparent 60%),
+        radial-gradient(700px 320px at 50% 92%, rgba(34,197,94,.10), transparent 60%),
+        rgba(0,0,0,.62);
+      backdrop-filter: blur(10px);
+      padding:16px;
+    }
+
+    /* title inside */
+    .hero{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    .heroLeft{ min-width:260px; }
+    .tagRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    .pill{
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.3px;
+    }
+    .pill.hot{
+      color:#0a0911;
+      border:none;
+      background: linear-gradient(135deg, rgba(245,158,11,1), rgba(239,68,68,1));
+      box-shadow: 0 16px 42px rgba(239,68,68,.12);
+    }
+    .heroTitle{
+      margin:0;
+      font-size:34px;
+      line-height:1.05;
+      letter-spacing:-.6px;
+      font-weight:1000;
+    }
+    .heroSub{
+      margin:10px 0 0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.55;
+      max-width:70ch;
+    }
+
+    /* grid of world cards */
+    .worldGrid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+      margin-top:14px;
+    }
+    @media (max-width: 900px){
+      .worldGrid{ gap:10px; }
+    }
+
+    .world{
+      grid-column: span 6;
+      border-radius: 20px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.40);
+      padding:12px;
+      position:relative;
+      overflow:hidden;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+    .world:hover{
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,.22);
+      background: rgba(255,255,255,.05);
+    }
+    @media (max-width: 900px){
+      .world{ grid-column: span 12; }
+    }
+
+    /* portal glow per-card */
+    .world::before{
+      content:"";
+      position:absolute; inset:-50px;
+      background: conic-gradient(from 210deg,
+        rgba(6,182,212,.00),
+        rgba(6,182,212,.18),
+        rgba(124,58,237,.16),
+        rgba(245,158,11,.12),
+        rgba(34,197,94,.12),
+        rgba(6,182,212,.00)
+      );
+      filter: blur(20px);
+      opacity:.65;
+      pointer-events:none;
+    }
+    .world > *{ position:relative; }
+
+    .worldTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .worldName{
+      margin:0;
+      font-size:15px;
+      font-weight:1000;
+      letter-spacing:.2px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .worldMeta{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.45;
+    }
+
+    .btnRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:1000;
+      font-size:13px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--ink);
+      transition: transform .16s ease, background .16s ease, border-color .16s ease, filter .16s ease;
+      user-select:none;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .btn:hover{
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.09);
+      border-color: rgba(255,255,255,.22);
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btnPrimary{
+      color:#0a0911;
+      border:none;
+      background: linear-gradient(135deg, rgba(34,197,94,1), rgba(6,182,212,1));
+      box-shadow: 0 18px 50px rgba(6,182,212,.14);
+    }
+
+    /* footer */
+    .footer{
+      padding:10px 6px 0;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+    }
+
+    /* toast */
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:16px;
+      transform: translateX(-50%);
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.68);
+      backdrop-filter: blur(10px);
+      color:rgba(255,255,255,.92);
+      font-size:13px;
+      box-shadow: var(--shadow);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .18s ease, transform .18s ease;
+      max-width:min(560px, calc(100vw - 24px));
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(-2px);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bgGlow"></div>
+
+  <div class="wrap">
+    <div class="stack">
+
+      <header class="top">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"><span>GT</span></div>
+          <div>
+            <h1>GameTech Portfolio</h1>
+            <p>World portals on a black screen</p>
+          </div>
+        </div>
+        <p class="stats" id="stats">3 worlds • 0 portal clicks</p>
+      </header>
+
+      <main class="frame">
+        <div class="screen">
+          <div class="hero">
+            <div class="heroLeft">
+              <div class="tagRow">
+                <span class="pill hot">FEATURED</span>
+                <span class="pill">WORLDS</span>
+                <span class="pill">WEB</span>
+              </div>
+              <h2 class="heroTitle">Enter a World</h2>
+              <p class="heroSub">
+                This is a simple black-background lobby. Each card is a portal frame.
+                Add more projects by duplicating a <b>.world</b> block.
+              </p>
+            </div>
+          </div>
+
+          <section class="worldGrid" id="worldGrid">
+
+            <article class="world" data-title="PopDoge" data-url="https://localloopbkk.github.io/popdoges/popdoge.html">
+              <div class="worldTop">
+                <p class="worldName">🐶 PopDoge</p>
+                <span class="pill">WORLD</span>
+              </div>
+              <p class="worldMeta">Clicker web game • playful progression</p>
+              <div class="btnRow">
+                <a class="btn btnPrimary" href="https://localloopbkk.github.io/popdoges/popdoge.html" target="_blank" rel="noopener" data-open>
+                  ▶ Open
+                </a>
+                <button class="btn" type="button" data-copy>
+                  ⧉ Copy frame
+                </button>
+              </div>
+            </article>
+
+            <article class="world" data-title="Game Card" data-url="https://localloopbkk.github.io/gamecard/game%20card.html">
+              <div class="worldTop">
+                <p class="worldName">🃏 Game Card</p>
+                <span class="pill">PROJECT</span>
+              </div>
+              <p class="worldMeta">Card-based UI • interactive experiment</p>
+              <div class="btnRow">
+                <a class="btn btnPrimary" href="https://localloopbkk.github.io/gamecard/game%20card.html" target="_blank" rel="noopener" data-open>
+                  ▶ Open
+                </a>
+                <button class="btn" type="button" data-copy>
+                  ⧉ Copy frame
+                </button>
+              </div>
+            </article>
+
+            <article class="world" data-title="Balloon 26" data-url="https://localloopbkk.github.io/ballon26/ballon.html">
+              <div class="worldTop">
+                <p class="worldName">🎈 Balloon 26</p>
+                <span class="pill">WORLD</span>
+              </div>
+              <p class="worldMeta">Interactive arcade game • Balloon popping fun</p>
+              <div class="btnRow">
+                <a class="btn btnPrimary" href="https://localloopbkk.github.io/ballon26/ballon.html" target="_blank" rel="noopener" data-open>
+                  ▶ Open
+                </a>
+                <button class="btn" type="button" data-copy>
+                  ⧉ Copy frame
+                </button>
+              </div>
+            </article>
+
+            <article class="world" data-title="New Project" data-url="#">
+              <div class="worldTop">
+                <p class="worldName" contenteditable="true" spellcheck="false">✨ New Project</p>
+                <span class="pill">NEW</span>
+              </div>
+              <p class="worldMeta" contenteditable="true" spellcheck="false">Edit text • then set data-url + link href in HTML</p>
+              <div class="btnRow">
+                <a class="btn" href="#" target="_blank" rel="noopener" data-open>🔗 Link</a>
+                <button class="btn" type="button" data-copy>⧉ Copy frame</button>
+              </div>
+            </article>
+
+          </section>
+        </div>
+      </main>
+
+      <div class="footer">
+        Black background only • Links open in new tab • Clicks are saved in your browser
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Opened!</div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    const stats = document.getElementById('stats');
+    const grid  = document.getElementById('worldGrid');
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(()=> toast.classList.remove('show'), 1100);
+    }
+
+    function getClicks(){ return Number(localStorage.getItem('gt_portal_clicks') || '0'); }
+    function setClicks(n){ localStorage.setItem('gt_portal_clicks', String(n)); }
+
+    function refreshStats(){
+      const worlds = grid.querySelectorAll('.world').length;
+      stats.textContent = `${worlds} worlds • ${getClicks().toLocaleString()} portal clicks`;
+    }
+
+    function openWorld(card, linkEl){
+      const url = card.getAttribute('data-url') || '#';
+      const title = card.getAttribute('data-title') || 'World';
+      if(!url || url === '#'){
+        showToast("🛠️ Add a real URL in data-url");
+        return false;
+      }
+      // ensure link uses data-url
+      if(linkEl) linkEl.setAttribute('href', url);
+
+      const clicks = getClicks() + 1;
+      setClicks(clicks);
+      refreshStats();
+      showToast(`🚪 Entering: ${title}`);
+      return true;
+    }
+
+    // open + copy handlers
+    document.addEventListener('click', (e) => {
+      const open = e.target.closest('[data-open]');
+      const copy = e.target.closest('[data-copy]');
+
+      if(open){
+        const card = open.closest('.world');
+        if(card){
+          const ok = openWorld(card, open);
+          if(!ok) e.preventDefault();
+        }
+      }
+
+      if(copy){
+        const card = copy.closest('.world');
+        if(!card) return;
+
+        const clone = card.cloneNode(true);
+
+        // make clone "new" by default (safe placeholders)
+        clone.setAttribute('data-title', 'New Project');
+        clone.setAttribute('data-url', '#');
+        const name = clone.querySelector('.worldName');
+        if(name){ name.textContent = '✨ New Project'; name.setAttribute('contenteditable','true'); }
+        const meta = clone.querySelector('.worldMeta');
+        if(meta){ meta.textContent = 'Edit text • then set data-url + link href in HTML'; meta.setAttribute('contenteditable','true'); }
+        const a = clone.querySelector('a[data-open]');
+        if(a){ a.classList.remove('btnPrimary'); a.textContent = '🔗 Link'; a.setAttribute('href','#'); }
+
+        grid.appendChild(clone);
+        refreshStats();
+        showToast("⧉ Frame copied (edit the new card)");
+        clone.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    });
+
+    refreshStats();
+  </script>
+</body>
+</html>
